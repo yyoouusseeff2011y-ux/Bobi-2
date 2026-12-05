@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public Bobi user profile without PII (email isolated in private subcollection).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "privateAccount": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "lastSeenMs": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["userId", "fullName", "username", "photoUri", "privateAccount", "online", "lastSeenMs", "visibility", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Owner-only PII record storing user email.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["userId", "email", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique username reservation mapping.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["userId", "username", "createdAt"]
+    },
+    "FollowRelation": {
+      "title": "FollowRelation",
+      "description": "Follower to following relationship.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["followerId", "followingId", "visibility", "createdAt"]
+    },
+    "BlockRelation": {
+      "title": "BlockRelation",
+      "description": "Owner-scoped blocked user entry.",
+      "type": "object",
+      "properties": {
+        "blockerId": { "type": "string" },
+        "blockedId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["blockerId", "blockedId", "createdAt"]
+    },
+    "SavedPostRef": {
+      "title": "SavedPostRef",
+      "description": "Owner-scoped saved post bookmark.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "LikedPostRef": {
+      "title": "LikedPostRef",
+      "description": "Owner-scoped liked post reference for fast feed hydration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "LikedCommentRef": {
+      "title": "LikedCommentRef",
+      "description": "Owner-scoped liked comment reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "commentId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["userId", "commentId", "postId", "createdAt"]
+    },
+    "PostItem": {
+      "title": "PostItem",
+      "description": "Global feed photo or video post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "caption": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO"] },
+        "durationMs": { "type": "integer" },
+        "filterName": { "type": "string" },
+        "tags": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["authorId", "caption", "mediaUri", "mediaType", "durationMs", "filterName", "tags", "likesCount", "commentsCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment or reply on a post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "text": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["postId", "authorId", "text", "likesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "StoryItem": {
+      "title": "StoryItem",
+      "description": "24-hour story or profile highlight.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO"] },
+        "filterName": { "type": "string" },
+        "overlayJson": { "type": "string" },
+        "highlight": { "type": "boolean" },
+        "highlightTitle": { "type": "string" },
+        "expiresAtMs": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["authorId", "mediaUri", "mediaType", "filterName", "overlayJson", "highlight", "highlightTitle", "expiresAtMs", "visibility", "createdAt", "updatedAt"]
+    },
+    "StoryView": {
+      "title": "StoryView",
+      "description": "Story view event.",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "viewerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["storyId", "authorId", "viewerId", "createdAt"]
+    },
+    "StoryReaction": {
+      "title": "StoryReaction",
+      "description": "Story reaction event.",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string" },
+        "userId": { "type": "string" },
+        "emoji": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["storyId", "userId", "emoji", "visibility", "createdAt"]
+    },
+    "StoryPollVote": {
+      "title": "StoryPollVote",
+      "description": "Story poll vote.",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string" },
+        "userId": { "type": "string" },
+        "optionIndex": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["storyId", "userId", "optionIndex", "visibility", "createdAt"]
+    },
+    "ConversationRoom": {
+      "title": "ConversationRoom",
+      "description": "1-to-1 or group conversation room.",
+      "type": "object",
+      "properties": {
+        "group": { "type": "boolean" },
+        "title": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "mutedByUids": { "type": "array" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageType": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "unreadCounts": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["group", "title", "photoUri", "createdBy", "memberUids", "adminUids", "mutedByUids", "lastMessageText", "lastMessageType", "lastMessageSenderId", "unreadCounts", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a conversation with denormalized memberUids.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "type": { "type": "string", "enum": ["TEXT", "VOICE", "PHOTO", "VIDEO", "FILE", "STICKER", "SHARED_POST", "STORY_REPLY"] },
+        "text": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "fileName": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "sharedPostId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["conversationId", "senderId", "memberUids", "type", "text", "mediaUri", "fileName", "durationMs", "createdAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC call signaling session and call history record.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerPhotoUri": { "type": "string" },
+        "peerName": { "type": "string" },
+        "peerPhotoUri": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "video": { "type": "boolean" },
+        "group": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["RINGING", "ACTIVE", "COMPLETED", "DECLINED", "MISSED"] },
+        "offerSdp": { "type": "string" },
+        "answerSdp": { "type": "string" },
+        "callerIce": { "type": "array" },
+        "calleeIce": { "type": "array" },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["conversationId", "callerId", "callerName", "callerPhotoUri", "peerName", "peerPhotoUri", "memberUids", "video", "group", "status", "offerSdp", "answerSdp", "callerIce", "calleeIce", "durationSec", "createdAt", "updatedAt"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Live broadcast room with co-hosts and viewers.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "title": { "type": "string" },
+        "active": { "type": "boolean" },
+        "viewerCount": { "type": "integer" },
+        "coHostIds": { "type": "array" },
+        "invitedIds": { "type": "array" },
+        "recordedMediaUri": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["hostId", "title", "active", "viewerCount", "coHostIds", "invitedIds", "recordedMediaUri", "visibility", "createdAt", "updatedAt"]
+    },
+    "LiveComment": {
+      "title": "LiveComment",
+      "description": "Live broadcast comment.",
+      "type": "object",
+      "properties": {
+        "liveId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "text": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp" }
+      },
+      "required": ["liveId", "authorId", "text", "visibility", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public user profiles keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII document holding user email."
+    },
+    "/users/{userId}/blocks/{blockedId}": {
+      "schema": { "$ref": "#/entities/BlockRelation" },
+      "description": "Owner-only blocked users subcollection."
+    },
+    "/users/{userId}/saved_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SavedPostRef" },
+      "description": "Owner-only saved posts subcollection."
+    },
+    "/users/{userId}/liked_posts/{postId}": {
+      "schema": { "$ref": "#/entities/LikedPostRef" },
+      "description": "Owner-only liked posts subcollection."
+    },
+    "/users/{userId}/liked_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/LikedCommentRef" },
+      "description": "Owner-only liked comments subcollection."
+    },
+    "/usernames/{usernameKey}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique username reservation registry."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowRelation" },
+      "description": "Follower/following relationships."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/PostItem" },
+      "description": "Global feed posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Post comments and replies."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/StoryItem" },
+      "description": "24-hour stories and profile highlights."
+    },
+    "/stories/{storyId}/views/{viewerId}": {
+      "schema": { "$ref": "#/entities/StoryView" },
+      "description": "Story view records."
+    },
+    "/stories/{storyId}/reactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/StoryReaction" },
+      "description": "Story emoji/heart reactions."
+    },
+    "/stories/{storyId}/poll_votes/{voterId}": {
+      "schema": { "$ref": "#/entities/StoryPollVote" },
+      "description": "Story interactive poll votes."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationRoom" },
+      "description": "1-to-1 and group chats scoped by memberUids."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat messages with denormalized memberUids."
+    },
+    "/call_sessions/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC signaling sessions and call history scoped by memberUids."
+    },
+    "/live_streams/{liveId}": {
+      "schema": { "$ref": "#/entities/LiveStream" },
+      "description": "Real-time live streams."
+    },
+    "/live_streams/{liveId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/LiveComment" },
+      "description": "Real-time live stream comments."
+    }
+  }
+}

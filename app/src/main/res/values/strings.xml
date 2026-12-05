@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Bobi</string>
+    <string name="cd_bobi_logo">Bobi logo</string>
+    <string name="cd_home_tab">Home</string>
+    <string name="cd_search_tab">Search</string>
+    <string name="cd_camera_tab">Camera</string>
+    <string name="cd_messages_tab">Messages</string>
+    <string name="cd_profile_tab">Profile</string>
+    <string name="cd_bluetooth_share">Bluetooth Share</string>
+    <string name="cd_language_picker">Language Picker</string>
+    <string name="cd_qr_code">QR Code</string>
+</resources>

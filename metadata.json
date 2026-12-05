@@ -1,0 +1,6 @@
+{
+  "name": "Bobi",
+  "description": "A warm, bright social photo, video, story montage, live streaming, and messaging app built with Jetpack Compose, Firebase, and WebRTC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
